@@ -1,0 +1,33 @@
+import React from 'react'
+import LayoutClient from '../layouts/LayoutClient'
+import HomePage from '../pages/client/HomePage'
+import ShopPage from '../pages/client/ShopPage'
+import NewsPage from '../pages/client/NewsPage'
+import LayoutAdmin from '../layouts/LayoutAdmin'
+import Dashboard from '../pages/admin/Dashboard'
+import { useRoutes } from 'react-router-dom'
+
+const AppRouter = () => {
+    const routerConfig = [
+        {
+            path: "/",
+            element: <LayoutClient />,
+            children: [
+                {path: "/", element: <HomePage />},
+                {path: "/shop", element: <ShopPage />},
+                {path: "/news", element: <NewsPage />},
+            ]
+        },
+        {
+            path: "/admin",
+            element: <LayoutAdmin />,
+            children: [
+                {path: "dashboard", element: <Dashboard />},
+            ]
+        }
+    ]
+    const routes = useRoutes(routerConfig)
+  return {routes}
+}
+
+export default AppRouter
