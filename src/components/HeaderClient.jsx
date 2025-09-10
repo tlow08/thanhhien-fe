@@ -128,9 +128,10 @@ const HeaderClient = () => {
 
   const navigationItems = [
     { label: "Trang chủ", href: "/" },
-    { label: "Sản phẩm", href: "/products", hasDropdown: true },
-    { label: "Về chúng tôi", href: "/about" },
-    { label: "Liên hệ", href: "/contact" },
+    { label: "Sản phẩm", href: "/shop", hasDropdown: true },
+    { label: "Về chúng tôi", href: "/aboutUs" },
+    { label: "Tin tức", href: "/news" },
+    { label: "Liên hệ", href: "/contactUs" },
   ]
 
   const productCategories = ["Bếp gas", "Bếp từ", "Bếp điện", "Lò nướng", "Máy hút mùi", "Phụ kiện bếp"]

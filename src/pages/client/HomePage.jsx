@@ -7,6 +7,7 @@ import BestSellingProductsSlider from "../../components/BestSellingProductsSlide
 import DiscountProductsSlider from "../../components/DiscountProductsSlider";
 import NewsSection from "../../components/NewsSection";
 import UserReviewsSection from "../../components/UserReviewsSection";
+import LocationsSection from "../../components/LocationsSection";
 
 const HomePage = () => {
   return (
@@ -32,6 +33,8 @@ const HomePage = () => {
       <NewsSection />
 
       <UserReviewsSection />
+
+      <LocationsSection />
     </div>
   );
 };
