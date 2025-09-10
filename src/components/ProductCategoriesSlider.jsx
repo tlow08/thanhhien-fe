@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Box, Typography, Card, CardContent, IconButton } from "@mui/material"
+import { Box, Typography, Card, CardContent, IconButton, useMediaQuery } from "@mui/material"
 import { ChevronLeft, ChevronRight } from "@mui/icons-material"
 
 const ProductCategoriesSlider = () => {
@@ -52,7 +52,11 @@ const ProductCategoriesSlider = () => {
     },
   ]
 
-  const itemsPerView = 4
+  // Determine items per view based on screen size
+  const isXs = useMediaQuery("(max-width:600px)")
+  const isSm = useMediaQuery("(min-width:600px) and (max-width:900px)")
+  const isMd = useMediaQuery("(min-width:900px) and (max-width:1200px)")
+  const itemsPerView = isXs ? 1 : isSm ? 2 : isMd ? 3 : 4
   const maxIndex = Math.max(0, categories.length - itemsPerView)
 
   const nextSlide = () => {
@@ -64,10 +68,10 @@ const ProductCategoriesSlider = () => {
   }
 
   return (
-    <Box sx={{ bgcolor: "white", py: 4 }}>
-      <Box sx={{ maxWidth: "1200px", mx: "auto", px: 2 }}>
+    <Box sx={{ bgcolor: "white", py: { xs: 2, md: 4 } }}>
+      <Box sx={{ maxWidth: "1200px", mx: "auto", px: { xs: 1, sm: 2 } }}>
         {/* Section Header */}
-        <Box sx={{ textAlign: "center", mb: 4 }}>
+        <Box sx={{ textAlign: "center", mb: { xs: 2, md: 4 } }}>
           <Typography
             variant="h4"
             sx={{
@@ -75,13 +79,14 @@ const ProductCategoriesSlider = () => {
               color: "#dc2626",
               mb: 1,
               position: "relative",
+              fontSize: { xs: "1.5rem", sm: "2rem", md: "2.25rem" },
               "&::after": {
                 content: '""',
                 position: "absolute",
                 bottom: "-8px",
                 left: "50%",
                 transform: "translateX(-50%)",
-                width: "60px",
+                width: { xs: "40px", md: "60px" },
                 height: "3px",
                 bgcolor: "#dc2626",
               },
@@ -89,7 +94,14 @@ const ProductCategoriesSlider = () => {
           >
             Danh Mục Sản Phẩm
           </Typography>
-          <Typography variant="body1" sx={{ color: "gray.600", mt: 2 }}>
+          <Typography
+            variant="body1"
+            sx={{
+              color: "gray.600",
+              mt: 1,
+              fontSize: { xs: "0.9rem", sm: "1rem" },
+            }}
+          >
             Khám phá bộ sưu tập đa dạng các sản phẩm bếp chất lượng cao
           </Typography>
         </Box>
@@ -102,19 +114,19 @@ const ProductCategoriesSlider = () => {
             disabled={currentIndex === 0}
             sx={{
               position: "absolute",
-              left: -20,
+              left: { xs: -12, sm: -16, md: -20 },
               top: "50%",
               transform: "translateY(-50%)",
               zIndex: 2,
               bgcolor: "#dc2626",
               color: "white",
-              width: 40,
-              height: 40,
+              width: { xs: 32, sm: 36, md: 40 },
+              height: { xs: 32, sm: 36, md: 40 },
               "&:hover": { bgcolor: "#b91c1c" },
               "&:disabled": { bgcolor: "gray.300", color: "gray.500" },
             }}
           >
-            <ChevronLeft />
+            <ChevronLeft fontSize={isXs ? "small" : "medium"} />
           </IconButton>
 
           <IconButton
@@ -122,36 +134,36 @@ const ProductCategoriesSlider = () => {
             disabled={currentIndex === maxIndex}
             sx={{
               position: "absolute",
-              right: -20,
+              right: { xs: -12, sm: -16, md: -20 },
               top: "50%",
               transform: "translateY(-50%)",
               zIndex: 2,
               bgcolor: "#dc2626",
               color: "white",
-              width: 40,
-              height: 40,
+              width: { xs: 32, sm: 36, md: 40 },
+              height: { xs: 32, sm: 36, md: 40 },
               "&:hover": { bgcolor: "#b91c1c" },
               "&:disabled": { bgcolor: "gray.300", color: "gray.500" },
             }}
           >
-            <ChevronRight />
+            <ChevronRight fontSize={isXs ? "small" : "medium"} />
           </IconButton>
 
-          {/* Categories Grid */}
+          {/* Categories Slider */}
           <Box sx={{ overflow: "hidden" }}>
             <Box
               sx={{
                 display: "flex",
                 transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
                 transition: "transform 0.3s ease-in-out",
-                gap: 2,
+                gap: { xs: 1, sm: 2 },
               }}
             >
               {categories.map((category) => (
                 <Box
                   key={category.id}
                   sx={{
-                    minWidth: `calc(${100 / itemsPerView}% - 12px)`,
+                    minWidth: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 8 / itemsPerView}px)`,
                     flexShrink: 0,
                   }}
                 >
@@ -170,7 +182,7 @@ const ProductCategoriesSlider = () => {
                   >
                     <Box
                       sx={{
-                        height: 200,
+                        height: { xs: 150, sm: 180, md: 200 },
                         backgroundImage: `url(${category.image})`,
                         backgroundSize: "cover",
                         backgroundPosition: "center",
@@ -189,29 +201,43 @@ const ProductCategoriesSlider = () => {
                       <Box
                         sx={{
                           position: "absolute",
-                          bottom: 16,
-                          left: 16,
-                          right: 16,
+                          bottom: { xs: 8, sm: 16 },
+                          left: { xs: 8, sm: 16 },
+                          right: { xs: 8, sm: 16 },
                           zIndex: 1,
                           color: "white",
                         }}
                       >
-                        <Typography variant="h6" sx={{ fontWeight: "bold", mb: 0.5 }}>
+                        <Typography
+                          variant="h6"
+                          sx={{
+                            fontWeight: "bold",
+                            mb: 0.5,
+                            fontSize: { xs: "1rem", sm: "1.1rem", md: "1.25rem" },
+                          }}
+                        >
                           {category.name}
                         </Typography>
-                        <Typography variant="caption" sx={{ opacity: 0.9 }}>
+                        <Typography
+                          variant="caption"
+                          sx={{
+                            opacity: 0.9,
+                            fontSize: { xs: "0.7rem", sm: "0.75rem", md: "0.875rem" },
+                          }}
+                        >
                           {category.productCount}
                         </Typography>
                       </Box>
                     </Box>
 
-                    <CardContent sx={{ p: 3 }}>
+                    <CardContent sx={{ p: { xs: 2, sm: 2, md: 3 } }}>
                       <Typography
                         variant="body2"
                         sx={{
                           color: "gray.600",
                           lineHeight: 1.6,
                           textAlign: "center",
+                          fontSize: { xs: "0.8rem", sm: "0.85rem", md: "0.875rem" },
                         }}
                       >
                         {category.description}
@@ -221,60 +247,6 @@ const ProductCategoriesSlider = () => {
                 </Box>
               ))}
             </Box>
-          </Box>
-
-          {/* Mobile Responsive Grid */}
-          <Box sx={{ display: { xs: "grid", md: "none" }, gridTemplateColumns: "repeat(2, 1fr)", gap: 2, mt: 2 }}>
-            {categories.map((category) => (
-              <Card
-                key={category.id}
-                sx={{
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    transform: "scale(1.02)",
-                    boxShadow: "0 8px 16px rgba(220, 38, 38, 0.15)",
-                  },
-                }}
-              >
-                <Box
-                  sx={{
-                    height: 120,
-                    backgroundImage: `url(${category.image})`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    position: "relative",
-                    "&::after": {
-                      content: '""',
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      background: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%)",
-                    },
-                  }}
-                >
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      bottom: 8,
-                      left: 8,
-                      right: 8,
-                      zIndex: 1,
-                      color: "white",
-                    }}
-                  >
-                    <Typography variant="subtitle2" sx={{ fontWeight: "bold", fontSize: "0.8rem" }}>
-                      {category.name}
-                    </Typography>
-                    <Typography variant="caption" sx={{ opacity: 0.9, fontSize: "0.7rem" }}>
-                      {category.productCount}
-                    </Typography>
-                  </Box>
-                </Box>
-              </Card>
-            ))}
           </Box>
         </Box>
       </Box>

@@ -1,8 +1,84 @@
 "use client"
 
 import React, { useState } from "react"
-import { Box, Typography, Card, CardContent, IconButton, Button } from "@mui/material"
+import { Box, Typography, Card, CardContent, IconButton, Button, createTheme, ThemeProvider, useMediaQuery } from "@mui/material"
 import { ChevronLeft, ChevronRight } from "@mui/icons-material"
+
+const kitchenTheme = createTheme({
+  palette: {
+    primary: {
+      main: "#e11d48",
+      dark: "#be123c",
+      light: "#fdf2f8",
+    },
+    secondary: {
+      main: "#f59e0b",
+      dark: "#d97706",
+      light: "#fef3c7",
+    },
+    text: {
+      primary: "#1f2937",
+      secondary: "#6b7280",
+    },
+    background: {
+      default: "#ffffff",
+      paper: "#fafafa",
+    },
+  },
+  typography: {
+    fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
+    h6: {
+      fontWeight: 800,
+      fontSize: "1.5rem",
+      background: "linear-gradient(135deg, #e11d48 0%, #f59e0b 100%)",
+      WebkitBackgroundClip: "text",
+      WebkitTextFillColor: "transparent",
+      backgroundClip: "text",
+      letterSpacing: "-0.025em",
+      "@supports not (-webkit-background-clip: text)": {
+        color: "#e11d48",
+        background: "none",
+      },
+    },
+    body2: {
+      fontSize: "0.875rem",
+      fontWeight: 500,
+    },
+    button: {
+      fontWeight: 600,
+      letterSpacing: "0.025em",
+    },
+  },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: "none",
+          borderRadius: "12px",
+          padding: "8px 16px",
+          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+          fontWeight: 600,
+          "&:hover": {
+            transform: "translateY(-1px)",
+            boxShadow: "0 4px 12px rgba(225, 29, 72, 0.15)",
+          },
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: "12px",
+          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+          "&:hover": {
+            transform: "translateY(-1px)",
+            boxShadow: "0 4px 12px rgba(225, 29, 72, 0.1)",
+          },
+        },
+      },
+    },
+  },
+})
 
 const NewsSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -58,7 +134,11 @@ const NewsSection = () => {
     },
   ]
 
-  const itemsPerView = 2
+  // Determine items per view based on screen size
+  const isXs = useMediaQuery("(max-width:600px)")
+  const isSm = useMediaQuery("(min-width:600px) and (max-width:900px)")
+  const isMd = useMediaQuery("(min-width:900px) and (max-width:1200px)")
+  const itemsPerView = isXs ? 1 : isSm ? 1 : isMd ? 2 : 3
   const maxIndex = Math.max(0, newsItems.length - itemsPerView)
 
   const nextSlide = () => {
@@ -70,259 +150,203 @@ const NewsSection = () => {
   }
 
   return (
-    <Box sx={{ bgcolor: "white", py: 4 }}>
-      <Box sx={{ maxWidth: "1200px", mx: "auto", px: 2 }}>
-        {/* Section Header */}
-        <Box sx={{ textAlign: "center", mb: 4 }}>
-          <Typography
-            variant="h4"
-            sx={{
-              fontWeight: "bold",
-              color: "#dc2626",
-              mb: 1,
-              position: "relative",
-              "&::after": {
-                content: '""',
-                position: "absolute",
-                bottom: "-8px",
-                left: "50%",
-                transform: "translateX(-50%)",
-                width: "60px",
-                height: "3px",
-                bgcolor: "#dc2626",
-              },
-            }}
-          >
-            Tin Tức Mới Nhất
-          </Typography>
-          <Typography variant="body1" sx={{ color: "gray.600", mt: 2 }}>
-            Cập nhật những tin tức mới nhất về công nghệ bếp và ưu đãi hấp dẫn
-          </Typography>
-        </Box>
-
-        {/* Slider Container */}
-        <Box sx={{ position: "relative" }}>
-          {/* Navigation Buttons */}
-          <IconButton
-            onClick={prevSlide}
-            disabled={currentIndex === 0}
-            sx={{
-              position: "absolute",
-              left: -20,
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 2,
-              bgcolor: "#dc2626",
-              color: "white",
-              width: 40,
-              height: 40,
-              "&:hover": { bgcolor: "#b91c1c" },
-              "&:disabled": { bgcolor: "gray.300", color: "gray.500" },
-            }}
-          >
-            <ChevronLeft />
-          </IconButton>
-
-          <IconButton
-            onClick={nextSlide}
-            disabled={currentIndex === maxIndex}
-            sx={{
-              position: "absolute",
-              right: -20,
-              top: "50%",
-              transform: "translateY(-50%)",
-              zIndex: 2,
-              bgcolor: "#dc2626",
-              color: "white",
-              width: 40,
-              height: 40,
-              "&:hover": { bgcolor: "#b91c1c" },
-              "&:disabled": { bgcolor: "gray.300", color: "gray.500" },
-            }}
-          >
-            <ChevronRight />
-          </IconButton>
-
-          {/* News Grid */}
-          <Box sx={{ overflow: "hidden" }}>
-            <Box
+    <ThemeProvider theme={kitchenTheme}>
+      <Box sx={{ bgcolor: "background.default", py: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: "1200px", mx: "auto", px: { xs: 1, sm: 2 } }}>
+          {/* Section Header */}
+          <Box sx={{ textAlign: "center", mb: { xs: 2, md: 4 } }}>
+            <Typography
+              variant="h6"
               sx={{
-                display: "flex",
-                transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
-                transition: "transform 0.3s ease-in-out",
-                gap: 2,
+                fontSize: { xs: "1.25rem", sm: "1.5rem", md: "2rem" },
+                mb: 1,
+                position: "relative",
+                "&::after": {
+                  content: '""',
+                  position: "absolute",
+                  bottom: "-8px",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: { xs: "40px", md: "60px" },
+                  height: "3px",
+                  bgcolor: "primary.main",
+                },
               }}
             >
-              {newsItems.map((news) => (
-                <Box
-                  key={news.id}
-                  sx={{
-                    minWidth: `calc(${100 / itemsPerView}% - 12px)`,
-                    flexShrink: 0,
-                  }}
-                >
-                  <Card
+              Tin Tức Mới Nhất
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mt: 1,
+                fontSize: { xs: "0.8rem", md: "0.875rem" },
+              }}
+            >
+              Cập nhật những tin tức mới nhất về công nghệ bếp và ưu đãi hấp dẫn
+            </Typography>
+          </Box>
+
+          {/* Slider Container */}
+          <Box sx={{ position: "relative" }}>
+            {/* Navigation Buttons */}
+            <IconButton
+              onClick={prevSlide}
+              disabled={currentIndex === 0}
+              sx={{
+                position: "absolute",
+                left: { xs: -12, sm: -16, md: -20 },
+                top: "50%",
+                transform: "translateY(-50%)",
+                zIndex: 2,
+                bgcolor: "primary.main",
+                color: "white",
+                width: { xs: 32, sm: 36, md: 40 },
+                height: { xs: 32, sm: 36, md: 40 },
+                "&:hover": { bgcolor: "primary.dark" },
+                "&:disabled": { bgcolor: "background.paper", color: "text.secondary" },
+              }}
+            >
+              <ChevronLeft fontSize={isXs ? "small" : "medium"} />
+            </IconButton>
+
+            <IconButton
+              onClick={nextSlide}
+              disabled={currentIndex === maxIndex}
+              sx={{
+                position: "absolute",
+                right: { xs: -12, sm: -16, md: -20 },
+                top: "50%",
+                transform: "translateY(-50%)",
+                zIndex: 2,
+                bgcolor: "primary.main",
+                color: "white",
+                width: { xs: 32, sm: 36, md: 40 },
+                height: { xs: 32, sm: 36, md: 40 },
+                "&:hover": { bgcolor: "primary.dark" },
+                "&:disabled": { bgcolor: "background.paper", color: "text.secondary" },
+              }}
+            >
+              <ChevronRight fontSize={isXs ? "small" : "medium"} />
+            </IconButton>
+
+            {/* News Slider */}
+            <Box sx={{ overflow: "hidden" }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
+                  transition: "transform 0.3s ease-in-out",
+                  gap: { xs: 1, sm: 2 },
+                }}
+              >
+                {newsItems.map((news) => (
+                  <Box
+                    key={news.id}
                     sx={{
-                      height: "100%",
-                      cursor: "pointer",
-                      transition: "all 0.3s ease",
-                      border: "2px solid transparent",
-                      "&:hover": {
-                        transform: "translateY(-8px)",
-                        boxShadow: "0 12px 24px rgba(220, 38, 38, 0.15)",
-                        border: "2px solid #dc2626",
-                      },
+                      minWidth: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 8 / itemsPerView}px)`,
+                      flexShrink: 0,
                     }}
                   >
-                    <Box
+                    <Card
                       sx={{
-                        height: 200,
-                        backgroundImage: `url(${news.image})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        position: "relative",
-                        "&::after": {
-                          content: '""',
-                          position: "absolute",
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          background: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%)",
+                        height: "100%",
+                        cursor: "pointer",
+                        transition: "all 0.3s ease",
+                        border: "2px solid transparent",
+                        "&:hover": {
+                          transform: "translateY(-8px)",
+                          boxShadow: "0 12px 24px rgba(225, 29, 72, 0.15)",
+                          border: "2px solid primary.main",
                         },
                       }}
                     >
                       <Box
                         sx={{
-                          position: "absolute",
-                          bottom: 16,
-                          left: 16,
-                          right: 16,
-                          zIndex: 1,
-                          color: "white",
+                          height: { xs: 150, sm: 180, md: 200 },
+                          backgroundImage: `url(${news.image})`,
+                          backgroundSize: "cover",
+                          backgroundPosition: "center",
+                          position: "relative",
+                          "&::after": {
+                            content: '""',
+                            position: "absolute",
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            background: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%)",
+                          },
                         }}
                       >
-                        <Typography variant="h6" sx={{ fontWeight: "bold", mb: 0.5 }}>
-                          {news.title}
-                        </Typography>
-                        <Typography variant="caption" sx={{ opacity: 0.9 }}>
-                          {news.date}
-                        </Typography>
+                        <Box
+                          sx={{
+                            position: "absolute",
+                            bottom: 16,
+                            left: 16,
+                            right: 16,
+                            zIndex: 1,
+                            color: "white",
+                          }}
+                        >
+                          <Typography
+                            variant="h6"
+                            sx={{
+                              fontWeight: "bold",
+                              mb: 0.5,
+                              fontSize: { xs: "0.9rem", sm: "1rem", md: "1.1rem" },
+                            }}
+                          >
+                            {news.title}
+                          </Typography>
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              opacity: 0.9,
+                              fontSize: { xs: "0.7rem", md: "0.8rem" },
+                            }}
+                          >
+                            {news.date}
+                          </Typography>
+                        </Box>
                       </Box>
-                    </Box>
 
-                    <CardContent sx={{ p: 3 }}>
-                      <Typography
-                        variant="body2"
-                        sx={{
-                          color: "gray.600",
-                          lineHeight: 1.6,
-                          textAlign: "center",
-                          mb: 2,
-                        }}
-                      >
-                        {news.summary}
-                      </Typography>
-                      <Button
-                        variant="contained"
-                        sx={{
-                          bgcolor: "#dc2626",
-                          color: "white",
-                          "&:hover": { bgcolor: "#b91c1c" },
-                          width: "100%",
-                        }}
-                        href={news.url}
-                      >
-                        Xem Thêm
-                      </Button>
-                    </CardContent>
-                  </Card>
-                </Box>
-              ))}
-            </Box>
-          </Box>
-
-          {/* Mobile Responsive Grid */}
-          <Box sx={{ display: { xs: "grid", md: "none" }, gridTemplateColumns: "repeat(1, 1fr)", gap: 2, mt: 2 }}>
-            {newsItems.map((news) => (
-              <Card
-                key={news.id}
-                sx={{
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    transform: "scale(1.02)",
-                    boxShadow: "0 8px 16px rgba(220, 38, 38, 0.15)",
-                  },
-                }}
-              >
-                <Box
-                  sx={{
-                    height: 120,
-                    backgroundImage: `url(${news.image})`,
-                    backgroundSize: "cover",
-                    backgroundPosition: "center",
-                    position: "relative",
-                    "&::after": {
-                      content: '""',
-                      position: "absolute",
-                      top: 0,
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      background: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%)",
-                    },
-                  }}
-                >
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      bottom: 8,
-                      left: 8,
-                      right: 8,
-                      zIndex: 1,
-                      color: "white",
-                    }}
-                  >
-                    <Typography variant="subtitle2" sx={{ fontWeight: "bold", fontSize: "0.8rem" }}>
-                      {news.title}
-                    </Typography>
-                    <Typography variant="caption" sx={{ opacity: 0.9, fontSize: "0.7rem" }}>
-                      {news.date}
-                    </Typography>
+                      <CardContent sx={{ p: { xs: 2, md: 3 } }}>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: "text.secondary",
+                            lineHeight: 1.6,
+                            textAlign: "center",
+                            mb: 2,
+                            fontSize: { xs: "0.8rem", md: "0.875rem" },
+                          }}
+                        >
+                          {news.summary}
+                        </Typography>
+                        <Button
+                          variant="contained"
+                          sx={{
+                            bgcolor: "primary.main",
+                            color: "white",
+                            "&:hover": { bgcolor: "primary.dark" },
+                            width: "100%",
+                            fontSize: { xs: "0.8rem", md: "0.9rem" },
+                          }}
+                          href={news.url}
+                        >
+                          Xem Thêm
+                        </Button>
+                      </CardContent>
+                    </Card>
                   </Box>
-                </Box>
-                <CardContent sx={{ p: 2 }}>
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: "gray.600",
-                      lineHeight: 1.6,
-                      textAlign: "center",
-                      mb: 2,
-                    }}
-                  >
-                    {news.summary}
-                  </Typography>
-                  <Button
-                    variant="contained"
-                    sx={{
-                      bgcolor: "#dc2626",
-                      color: "white",
-                      "&:hover": { bgcolor: "#b91c1c" },
-                      width: "100%",
-                    }}
-                    href={news.url}
-                  >
-                    Xem Thêm
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
+                ))}
+              </Box>
+            </Box>
           </Box>
         </Box>
       </Box>
-    </Box>
+    </ThemeProvider>
   )
 }
 

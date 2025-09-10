@@ -251,9 +251,11 @@ const HeaderClient = () => {
               justifyContent: "space-between",
               py: 2,
               gap: { xs: 1, md: 3 },
+              flexDirection: { xs: "column", md: "row" }, // Stack vertically on mobile
+              alignItems: { xs: "center", md: "center" }, // Center items on mobile
             }}
           >
-            <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: { xs: 1, md: 0 } }}>
               <Box
                 sx={{
                   width: 44,

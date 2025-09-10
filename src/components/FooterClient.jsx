@@ -28,7 +28,7 @@ const kitchenTheme = createTheme({
     h6: {
       fontWeight: 800,
       fontSize: "1.5rem",
-      background: "linear-gradient(135deg, #e11d48 0%, #f59e0b 100%)",
+      background: "linear-gradient(135deg, #fbf1f1ff 0%, #ffffffff 100%)",
       WebkitBackgroundClip: "text",
       WebkitTextFillColor: "transparent",
       backgroundClip: "text",

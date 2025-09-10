@@ -1,24 +1,23 @@
 "use client"
 
 import { useState } from "react"
-import { Box, Typography, Card, CardContent, IconButton, Chip, Rating, createTheme, ThemeProvider } from "@mui/material"
+import { Box, Typography, Card, CardContent, IconButton, Chip, Rating, createTheme, ThemeProvider, useMediaQuery } from "@mui/material"
 import { ChevronLeft, ChevronRight, ShoppingCart, Favorite, Visibility } from "@mui/icons-material"
 
-// Import the kitchenTheme for consistency with other components
 const kitchenTheme = createTheme({
   palette: {
     primary: {
-      main: "#e11d48", // Red
+      main: "#e11d48",
       dark: "#be123c",
       light: "#fdf2f8",
     },
     secondary: {
-      main: "#f59e0b", // Orange
+      main: "#f59e0b",
       dark: "#d97706",
       light: "#fef3c7",
     },
     text: {
-      primary: "#1f2937", // Black
+      primary: "#1f2937",
       secondary: "#6b7280",
     },
     background: {
@@ -153,7 +152,11 @@ const BestSellingProductsSlider = () => {
     },
   ]
 
-  const itemsPerView = 4
+  // Determine items per view based on screen size
+  const isXs = useMediaQuery("(max-width:600px)")
+  const isSm = useMediaQuery("(min-width:600px) and (max-width:900px)")
+  const isMd = useMediaQuery("(min-width:900px) and (max-width:1200px)")
+  const itemsPerView = isXs ? 1 : isSm ? 2 : isMd ? 3 : 4
   const maxIndex = Math.max(0, products.length - itemsPerView)
 
   const nextSlide = () => {
@@ -164,7 +167,6 @@ const BestSellingProductsSlider = () => {
     setCurrentIndex((prev) => Math.max(prev - 1, 0))
   }
 
-  // Removed TypeScript annotation to fix Babel parsing error
   const formatPrice = (price) => {
     return new Intl.NumberFormat("vi-VN", {
       style: "currency",
@@ -178,14 +180,14 @@ const BestSellingProductsSlider = () => {
 
   return (
     <ThemeProvider theme={kitchenTheme}>
-      <Box sx={{ bgcolor: "background.default", py: 4 }}>
-        <Box sx={{ maxWidth: "1200px", mx: "auto", px: 2 }}>
+      <Box sx={{ bgcolor: "background.default", py: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: "1200px", mx: "auto", px: { xs: 1, sm: 2 } }}>
           {/* Section Header */}
-          <Box sx={{ textAlign: "center", mb: 4 }}>
+          <Box sx={{ textAlign: "center", mb: { xs: 2, md: 4 } }}>
             <Typography
-              variant="h6" // Use theme's h6 for gradient text
+              variant="h6"
               sx={{
-                fontSize: { xs: "1.5rem", md: "2rem" },
+                fontSize: { xs: "1.25rem", sm: "1.5rem", md: "2rem" },
                 mb: 1,
                 position: "relative",
                 "&::after": {
@@ -194,7 +196,7 @@ const BestSellingProductsSlider = () => {
                   bottom: "-8px",
                   left: "50%",
                   transform: "translateX(-50%)",
-                  width: "60px",
+                  width: { xs: "40px", md: "60px" },
                   height: "3px",
                   bgcolor: "primary.main",
                 },
@@ -202,32 +204,39 @@ const BestSellingProductsSlider = () => {
             >
               Sản Phẩm Bán Chạy
             </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary", mt: 2 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mt: 1,
+                fontSize: { xs: "0.8rem", md: "0.875rem" },
+              }}
+            >
               Những sản phẩm được khách hàng tin dùng và lựa chọn nhiều nhất
             </Typography>
           </Box>
 
-          {/* Desktop Slider */}
-          <Box sx={{ display: { xs: "none", md: "block" }, position: "relative" }}>
+          {/* Slider */}
+          <Box sx={{ position: "relative" }}>
             {/* Navigation Buttons */}
             <IconButton
               onClick={prevSlide}
               disabled={currentIndex === 0}
               sx={{
                 position: "absolute",
-                left: -20,
+                left: { xs: -12, sm: -16, md: -20 },
                 top: "50%",
                 transform: "translateY(-50%)",
                 zIndex: 2,
                 bgcolor: "primary.main",
                 color: "white",
-                width: 40,
-                height: 40,
+                width: { xs: 32, sm: 36, md: 40 },
+                height: { xs: 32, sm: 36, md: 40 },
                 "&:hover": { bgcolor: "primary.dark" },
                 "&:disabled": { bgcolor: "background.paper", color: "text.secondary" },
               }}
             >
-              <ChevronLeft />
+              <ChevronLeft fontSize={isXs ? "small" : "medium"} />
             </IconButton>
 
             <IconButton
@@ -235,36 +244,36 @@ const BestSellingProductsSlider = () => {
               disabled={currentIndex === maxIndex}
               sx={{
                 position: "absolute",
-                right: -20,
+                right: { xs: -12, sm: -16, md: -20 },
                 top: "50%",
                 transform: "translateY(-50%)",
                 zIndex: 2,
                 bgcolor: "primary.main",
                 color: "white",
-                width: 40,
-                height: 40,
+                width: { xs: 32, sm: 36, md: 40 },
+                height: { xs: 32, sm: 36, md: 40 },
                 "&:hover": { bgcolor: "primary.dark" },
                 "&:disabled": { bgcolor: "background.paper", color: "text.secondary" },
               }}
             >
-              <ChevronRight />
+              <ChevronRight fontSize={isXs ? "small" : "medium"} />
             </IconButton>
 
-            {/* Products Grid */}
+            {/* Products Slider */}
             <Box sx={{ overflow: "hidden" }}>
               <Box
                 sx={{
                   display: "flex",
                   transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
                   transition: "transform 0.3s ease-in-out",
-                  gap: 2,
+                  gap: { xs: 1, sm: 2 },
                 }}
               >
                 {products.map((product) => (
                   <Box
                     key={product.id}
                     sx={{
-                      minWidth: `calc(${100 / itemsPerView}% - 12px)`,
+                      minWidth: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 8 / itemsPerView}px)`,
                       flexShrink: 0,
                     }}
                   >
@@ -285,7 +294,7 @@ const BestSellingProductsSlider = () => {
                         {/* Product Image */}
                         <Box
                           sx={{
-                            height: 200,
+                            height: { xs: 150, sm: 180, md: 200 },
                             backgroundImage: `url(${product.image})`,
                             backgroundSize: "cover",
                             backgroundPosition: "center",
@@ -301,8 +310,8 @@ const BestSellingProductsSlider = () => {
                               left: 8,
                               bgcolor: "primary.main",
                               color: "white",
-                              fontSize: "0.75rem",
-                              height: 24,
+                              fontSize: { xs: "0.6rem", md: "0.75rem" },
+                              height: { xs: 20, md: 24 },
                             }}
                           />
 
@@ -316,8 +325,8 @@ const BestSellingProductsSlider = () => {
                                 right: 8,
                                 bgcolor: "secondary.main",
                                 color: "white",
-                                fontSize: "0.75rem",
-                                height: 24,
+                                fontSize: { xs: "0.6rem", md: "0.75rem" },
+                                height: { xs: 20, md: 24 },
                                 fontWeight: "bold",
                               }}
                             />
@@ -341,34 +350,38 @@ const BestSellingProductsSlider = () => {
                               sx={{
                                 bgcolor: "rgba(255,255,255,0.9)",
                                 color: "primary.main",
+                                width: { xs: 32, md: 36 },
+                                height: { xs: 32, md: 36 },
                                 "&:hover": { bgcolor: "primary.main", color: "white" },
                               }}
                             >
-                              <Visibility />
+                              <Visibility fontSize={isXs ? "small" : "medium"} />
                             </IconButton>
                             <IconButton
                               sx={{
                                 bgcolor: "rgba(255,255,255,0.9)",
                                 color: "primary.main",
+                                width: { xs: 32, md: 36 },
+                                height: { xs: 32, md: 36 },
                                 "&:hover": { bgcolor: "primary.main", color: "white" },
                               }}
                             >
-                              <Favorite />
+                              <Favorite fontSize={isXs ? "small" : "medium"} />
                             </IconButton>
                           </Box>
                         </Box>
                       </Box>
 
-                      <CardContent sx={{ p: 2 }}>
+                      <CardContent sx={{ p: { xs: 1.5, md: 2 } }}>
                         {/* Product Name */}
                         <Typography
                           variant="h6"
                           sx={{
                             fontWeight: "600",
                             mb: 1,
-                            fontSize: "1rem",
+                            fontSize: { xs: "0.85rem", sm: "0.9rem", md: "1rem" },
                             lineHeight: 1.3,
-                            height: "2.6rem",
+                            height: { xs: "2.4rem", md: "2.6rem" },
                             overflow: "hidden",
                             display: "-webkit-box",
                             WebkitLineClamp: 2,
@@ -380,20 +393,27 @@ const BestSellingProductsSlider = () => {
 
                         {/* Rating */}
                         <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                          <Rating value={product.rating} precision={0.1} size="small" readOnly />
-                          <Typography variant="body2" sx={{ ml: 1, color: "text.secondary" }}>
+                          <Rating value={product.rating} precision={0.1} size={isXs ? "small" : "medium"} readOnly />
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              ml: 0.5,
+                              color: "text.secondary",
+                              fontSize: { xs: "0.7rem", md: "0.8rem" },
+                            }}
+                          >
                             ({product.reviews})
                           </Typography>
                         </Box>
 
                         {/* Price */}
-                        <Box sx={{ mb: 2 }}>
+                        <Box sx={{ mb: 1 }}>
                           <Typography
                             variant="h6"
                             sx={{
                               color: "primary.main",
                               fontWeight: "bold",
-                              fontSize: "1.1rem",
+                              fontSize: { xs: "0.9rem", sm: "1rem", md: "1.1rem" },
                             }}
                           >
                             {formatPrice(product.salePrice)}
@@ -404,7 +424,7 @@ const BestSellingProductsSlider = () => {
                               sx={{
                                 color: "text.secondary",
                                 textDecoration: "line-through",
-                                fontSize: "0.9rem",
+                                fontSize: { xs: "0.75rem", md: "0.9rem" },
                               }}
                             >
                               {formatPrice(product.originalPrice)}
@@ -413,7 +433,14 @@ const BestSellingProductsSlider = () => {
                         </Box>
 
                         {/* Sold Count */}
-                        <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: "text.secondary",
+                            mb: 1,
+                            fontSize: { xs: "0.75rem", md: "0.875rem" },
+                          }}
+                        >
                           Đã bán: {product.sold.toLocaleString()}
                         </Typography>
 
@@ -435,8 +462,14 @@ const BestSellingProductsSlider = () => {
                             },
                           }}
                         >
-                          <ShoppingCart sx={{ mr: 1, fontSize: "1rem" }} />
-                          <Typography variant="body2" sx={{ fontWeight: "600" }}>
+                          <ShoppingCart sx={{ mr: 1, fontSize: { xs: "0.9rem", md: "1rem" } }} />
+                          <Typography
+                            variant="body2"
+                            sx={{
+                              fontWeight: "600",
+                              fontSize: { xs: "0.8rem", md: "0.9rem" },
+                            }}
+                          >
                             Thêm vào giỏ
                           </Typography>
                         </Box>
@@ -446,110 +479,6 @@ const BestSellingProductsSlider = () => {
                 ))}
               </Box>
             </Box>
-          </Box>
-
-          {/* Mobile Grid */}
-          <Box sx={{ display: { xs: "grid", md: "none" }, gridTemplateColumns: "repeat(2, 1fr)", gap: 2 }}>
-            {products.slice(0, 4).map((product) => (
-              <Card
-                key={product.id}
-                sx={{
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    transform: "scale(1.02)",
-                    boxShadow: "0 8px 16px rgba(225, 29, 72, 0.15)",
-                  },
-                }}
-              >
-                <Box sx={{ position: "relative" }}>
-                  <Box
-                    sx={{
-                      height: 150,
-                      backgroundImage: `url(${product.image})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
-                  >
-                    <Chip
-                      label={product.badge}
-                      sx={{
-                        position: "absolute",
-                        top: 4,
-                        left: 4,
-                        bgcolor: "primary.main",
-                        color: "white",
-                        fontSize: "0.7rem",
-                        height: 20,
-                      }}
-                    />
-                    {product.originalPrice > product.salePrice && (
-                      <Chip
-                        label={`-${calculateDiscount(product.originalPrice, product.salePrice)}%`}
-                        sx={{
-                          position: "absolute",
-                          top: 4,
-                          right: 4,
-                          bgcolor: "secondary.main",
-                          color: "white",
-                          fontSize: "0.7rem",
-                          height: 20,
-                        }}
-                      />
-                    )}
-                  </Box>
-                </Box>
-
-                <CardContent sx={{ p: 1.5 }}>
-                  <Typography
-                    variant="subtitle2"
-                    sx={{
-                      fontWeight: "600",
-                      mb: 0.5,
-                      fontSize: "0.85rem",
-                      lineHeight: 1.2,
-                      height: "2.4rem",
-                      overflow: "hidden",
-                      display: "-webkit-box",
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: "vertical",
-                    }}
-                  >
-                    {product.name}
-                  </Typography>
-
-                  <Box sx={{ display: "flex", alignItems: "center", mb: 0.5 }}>
-                    <Rating value={product.rating} precision={0.1} size="small" readOnly />
-                    <Typography variant="caption" sx={{ ml: 0.5, color: "text.secondary" }}>
-                      ({product.reviews})
-                    </Typography>
-                  </Box>
-
-                  <Typography
-                    variant="subtitle1"
-                    sx={{
-                      color: "primary.main",
-                      fontWeight: "bold",
-                      fontSize: "0.9rem",
-                    }}
-                  >
-                    {formatPrice(product.salePrice)}
-                  </Typography>
-                  {product.originalPrice > product.salePrice && (
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        color: "text.secondary",
-                        textDecoration: "line-through",
-                        fontSize: "0.75rem",
-                      }}
-                    >
-                      {formatPrice(product.originalPrice)}
-                    </Typography>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
           </Box>
         </Box>
       </Box>

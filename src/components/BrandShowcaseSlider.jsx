@@ -1,21 +1,23 @@
-import { useState, useEffect } from "react"
-import { Box, Typography, createTheme, ThemeProvider } from "@mui/material"
+"use client"
 
-// Define the kitchenTheme for consistency
+import { useState, useEffect } from "react"
+import { Box, Typography, createTheme, ThemeProvider, IconButton, useMediaQuery } from "@mui/material"
+import { ChevronLeft, ChevronRight } from "@mui/icons-material"
+
 const kitchenTheme = createTheme({
   palette: {
     primary: {
-      main: "#e11d48", // Red
+      main: "#e11d48",
       dark: "#be123c",
       light: "#fdf2f8",
     },
     secondary: {
-      main: "#f59e0b", // Orange
+      main: "#f59e0b",
       dark: "#d97706",
       light: "#fef3c7",
     },
     text: {
-      primary: "#1f2937", // Black
+      primary: "#1f2937",
       secondary: "#6b7280",
     },
     background: {
@@ -59,6 +61,18 @@ const kitchenTheme = createTheme({
           "&:hover": {
             transform: "translateY(-1px)",
             boxShadow: "0 4px 12px rgba(225, 29, 72, 0.15)",
+          },
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: "12px",
+          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+          "&:hover": {
+            transform: "translateY(-1px)",
+            boxShadow: "0 4px 12px rgba(225, 29, 72, 0.1)",
           },
         },
       },
@@ -120,26 +134,39 @@ const BrandShowcaseSlider = () => {
     },
   ]
 
+  // Determine items per view based on screen size
+  const isXs = useMediaQuery("(max-width:600px)")
+  const isSm = useMediaQuery("(min-width:600px) and (max-width:900px)")
+  const isMd = useMediaQuery("(min-width:900px) and (max-width:1200px)")
+  const itemsPerView = isXs ? 1 : isSm ? 2 : isMd ? 3 : 4
+  const maxIndex = Math.max(0, brands.length - itemsPerView)
+
   // Auto-scroll effect
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % brands.length)
+      setCurrentIndex((prev) => (prev + 1) % (brands.length - itemsPerView + 1))
     }, 3000)
     return () => clearInterval(timer)
-  }, [brands.length])
+  }, [brands.length, itemsPerView])
 
-  const itemsPerView = 5
+  const nextSlide = () => {
+    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex))
+  }
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => Math.max(prev - 1, 0))
+  }
 
   return (
     <ThemeProvider theme={kitchenTheme}>
-      <Box sx={{ bgcolor: "background.paper", py: 4 }}>
-        <Box sx={{ maxWidth: "1200px", mx: "auto", px: 2 }}>
+      <Box sx={{ bgcolor: "background.paper", py: { xs: 2, md: 4 } }}>
+        <Box sx={{ maxWidth: "1200px", mx: "auto", px: { xs: 1, sm: 2 } }}>
           {/* Section Header */}
-          <Box sx={{ textAlign: "center", mb: 4 }}>
+          <Box sx={{ textAlign: "center", mb: { xs: 2, md: 4 } }}>
             <Typography
-              variant="h6" // Use theme's h6 for gradient text
+              variant="h6"
               sx={{
-                fontSize: { xs: "1.5rem", md: "2rem" },
+                fontSize: { xs: "1.25rem", sm: "1.5rem", md: "2rem" },
                 mb: 1,
                 position: "relative",
                 "&::after": {
@@ -148,7 +175,7 @@ const BrandShowcaseSlider = () => {
                   bottom: "-8px",
                   left: "50%",
                   transform: "translateX(-50%)",
-                  width: "60px",
+                  width: { xs: "40px", md: "60px" },
                   height: "3px",
                   bgcolor: "primary.main",
                 },
@@ -156,32 +183,81 @@ const BrandShowcaseSlider = () => {
             >
               Thương Hiệu Uy Tín
             </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary", mt: 2 }}>
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+                mt: 1,
+                fontSize: { xs: "0.8rem", md: "0.875rem" },
+              }}
+            >
               Đối tác với các thương hiệu hàng đầu thế giới
             </Typography>
           </Box>
 
-          {/* Desktop Brand Slider */}
-          <Box sx={{ display: { xs: "none", md: "block" } }}>
-            <Box sx={{ overflow: "hidden", position: "relative" }}>
+          {/* Brand Slider */}
+          <Box sx={{ position: "relative" }}>
+            {/* Navigation Buttons */}
+            <IconButton
+              onClick={prevSlide}
+              disabled={currentIndex === 0}
+              sx={{
+                position: "absolute",
+                left: { xs: -12, sm: -16, md: -20 },
+                top: "50%",
+                transform: "translateY(-50%)",
+                zIndex: 2,
+                bgcolor: "primary.main",
+                color: "white",
+                width: { xs: 32, sm: 36, md: 40 },
+                height: { xs: 32, sm: 36, md: 40 },
+                "&:hover": { bgcolor: "primary.dark" },
+                "&:disabled": { bgcolor: "background.paper", color: "text.secondary" },
+              }}
+            >
+              <ChevronLeft fontSize={isXs ? "small" : "medium"} />
+            </IconButton>
+
+            <IconButton
+              onClick={nextSlide}
+              disabled={currentIndex === maxIndex}
+              sx={{
+                position: "absolute",
+                right: { xs: -12, sm: -16, md: -20 },
+                top: "50%",
+                transform: "translateY(-50%)",
+                zIndex: 2,
+                bgcolor: "primary.main",
+                color: "white",
+                width: { xs: 32, sm: 36, md: 40 },
+                height: { xs: 32, sm: 36, md: 40 },
+                "&:hover": { bgcolor: "primary.dark" },
+                "&:disabled": { bgcolor: "background.paper", color: "text.secondary" },
+              }}
+            >
+              <ChevronRight fontSize={isXs ? "small" : "medium"} />
+            </IconButton>
+
+            {/* Slider Content */}
+            <Box sx={{ overflow: "hidden" }}>
               <Box
                 sx={{
                   display: "flex",
-                  gap: 3,
+                  gap: { xs: 1, sm: 2, md: 3 },
                   transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
                   transition: "transform 0.5s ease-in-out",
-                  width: `${(brands.length * 100) / itemsPerView}%`,
                 }}
               >
-                {brands.concat(brands).map((brand, index) => (
+                {brands.map((brand) => (
                   <Box
-                    key={`${brand.id}-${index}`}
+                    key={brand.id}
                     sx={{
-                      minWidth: `${100 / itemsPerView}%`,
+                      minWidth: `calc(${100 / itemsPerView}% - ${(itemsPerView - 1) * 8 / itemsPerView}px)`,
+                      flexShrink: 0,
                       display: "flex",
                       flexDirection: "column",
                       alignItems: "center",
-                      p: 3,
+                      p: { xs: 2, md: 3 },
                       bgcolor: "background.default",
                       borderRadius: 2,
                       boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
@@ -196,13 +272,13 @@ const BrandShowcaseSlider = () => {
                   >
                     <Box
                       sx={{
-                        width: 120,
-                        height: 80,
+                        width: { xs: 80, sm: 100, md: 120 },
+                        height: { xs: 50, sm: 60, md: 80 },
                         backgroundImage: `url(${brand.logo})`,
                         backgroundSize: "contain",
                         backgroundRepeat: "no-repeat",
                         backgroundPosition: "center",
-                        mb: 2,
+                        mb: { xs: 1, md: 2 },
                         // filter: "grayscale(100%)",
                         transition: "filter 0.3s ease",
                         "&:hover": {
@@ -215,9 +291,9 @@ const BrandShowcaseSlider = () => {
                       sx={{
                         fontWeight: "600",
                         color: "primary.main",
-                        mb: 1,
+                        mb: 0.5,
                         textAlign: "center",
-                        fontSize: "1rem",
+                        fontSize: { xs: "0.9rem", sm: "0.95rem", md: "1rem" },
                       }}
                     >
                       {brand.name}
@@ -228,6 +304,7 @@ const BrandShowcaseSlider = () => {
                         color: "text.secondary",
                         textAlign: "center",
                         lineHeight: 1.4,
+                        fontSize: { xs: "0.75rem", md: "0.875rem" },
                       }}
                     >
                       {brand.description}
@@ -238,76 +315,81 @@ const BrandShowcaseSlider = () => {
             </Box>
           </Box>
 
-          {/* Mobile Brand Grid */}
-          <Box sx={{ display: { xs: "grid", md: "none" }, gridTemplateColumns: "repeat(2, 1fr)", gap: 2 }}>
-            {brands.slice(0, 6).map((brand) => (
-              <Box
-                key={brand.id}
+          {/* Brand Statistics */}
+          <Box
+            sx={{
+              mt: { xs: 4, md: 6 },
+              display: "flex",
+              flexDirection: { xs: "column", sm: "row" },
+              justifyContent: "center",
+              alignItems: { xs: "center", sm: "flex-start" },
+              gap: { xs: 2, sm: 4 },
+              flexWrap: "wrap",
+            }}
+          >
+            <Box sx={{ textAlign: "center" }}>
+              <Typography
+                variant="h3"
                 sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  p: 2,
-                  bgcolor: "background.default",
-                  borderRadius: 2,
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-                  transition: "all 0.3s ease",
-                  "&:hover": {
-                    transform: "scale(1.02)",
-                    boxShadow: "0 4px 12px rgba(225, 29, 72, 0.15)",
-                  },
+                  fontWeight: "bold",
+                  color: "primary.main",
+                  mb: 1,
+                  fontSize: { xs: "1.5rem", md: "2rem" },
                 }}
               >
-                <Box
-                  sx={{
-                    width: 80,
-                    height: 50,
-                    backgroundImage: `url(${brand.logo})`,
-                    backgroundSize: "contain",
-                    backgroundRepeat: "no-repeat",
-                    backgroundPosition: "center",
-                    mb: 1,
-                    filter: "grayscale(50%)",
-                  }}
-                />
-                <Typography
-                  variant="subtitle2"
-                  sx={{
-                    fontWeight: "600",
-                    color: "primary.main",
-                    textAlign: "center",
-                    fontSize: "0.9rem",
-                  }}
-                >
-                  {brand.name}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-
-          {/* Brand Statistics */}
-          <Box sx={{ mt: 6, display: "flex", justifyContent: "center", gap: 4, flexWrap: "wrap" }}>
-            <Box sx={{ textAlign: "center" }}>
-              <Typography variant="h3" sx={{ fontWeight: "bold", color: "primary.main", mb: 1 }}>
                 50+
               </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  fontSize: { xs: "0.8rem", md: "0.875rem" },
+                }}
+              >
                 Thương hiệu đối tác
               </Typography>
             </Box>
             <Box sx={{ textAlign: "center" }}>
-              <Typography variant="h3" sx={{ fontWeight: "bold", color: "primary.main", mb: 1 }}>
+              <Typography
+                variant="h3"
+                sx={{
+                  fontWeight: "bold",
+                  color: "primary.main",
+                  mb: 1,
+                  fontSize: { xs: "1.5rem", md: "2rem" },
+                }}
+              >
                 1000+
               </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  fontSize: { xs: "0.8rem", md: "0.875rem" },
+                }}
+              >
                 Sản phẩm chính hãng
               </Typography>
             </Box>
             <Box sx={{ textAlign: "center" }}>
-              <Typography variant="h3" sx={{ fontWeight: "bold", color: "primary.main", mb: 1 }}>
+              <Typography
+                variant="h3"
+                sx={{
+                  fontWeight: "bold",
+                  color: "primary.main",
+                  mb: 1,
+                  fontSize: { xs: "1.5rem", md: "2rem" },
+                }}
+              >
                 15+
               </Typography>
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  fontSize: { xs: "0.8rem", md: "0.875rem" },
+                }}
+              >
                 Năm kinh nghiệm
               </Typography>
             </Box>
