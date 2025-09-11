@@ -16,6 +16,7 @@ import {
 } from "@mui/material"
 import { styled } from "@mui/material/styles"
 import { LocationOn, Phone, Email, AccessTime, Send, SupportAgent } from "@mui/icons-material"
+import LocationsSection from "../../components/LocationsSection"
 
 const kitchenTheme = createTheme({
   palette: {
@@ -440,6 +441,7 @@ const ContactUs = () => {
           </Box>
         </Container>
       </Box>
+      <LocationsSection />
     </ThemeProvider>
   )
 }

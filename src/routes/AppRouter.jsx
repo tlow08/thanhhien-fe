@@ -8,6 +8,8 @@ import Dashboard from '../pages/admin/Dashboard'
 import { useRoutes } from 'react-router-dom'
 import AboutUs from '../pages/client/AboutUs'
 import ContactUs from '../pages/client/ContactUs'
+import ProductDetail from './../pages/client/ProductDetail';
+import OrderTracking from '../pages/client/OrderTracking'
 
 const AppRouter = () => {
     const routerConfig = [
@@ -20,6 +22,8 @@ const AppRouter = () => {
                 {path: "/news", element: <NewsPage />},
                 {path: "/aboutUs", element: <AboutUs />},
                 {path: "/contactUs", element: <ContactUs />},
+                {path: "/product/:id", element: <ProductDetail />},
+                {path: "/order-tracking", element: <OrderTracking />},
             ]
         },
         {

@@ -12,6 +12,7 @@ import {
 } from "@mui/material"
 import { styled } from "@mui/material/styles"
 import { ArrowForward } from "@mui/icons-material"
+import LocationsSection from "../../components/LocationsSection"
 
 const kitchenTheme = createTheme({
   palette: {
@@ -353,6 +354,7 @@ const AboutUs = () => {
           </Box>
         </Container>
       </Box>
+      <LocationsSection />
     </ThemeProvider>
   )
 }
